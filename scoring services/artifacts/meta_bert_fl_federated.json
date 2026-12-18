@@ -1,0 +1,66 @@
+{
+  "mode": "federated",
+  "rounds": 10,
+  "local_epochs": 1,
+  "n_schools": 7,
+  "school_sizes": [
+    975,
+    975,
+    975,
+    975,
+    975,
+    975,
+    975
+  ],
+  "max_length": 256,
+  "lr": 0.0005,
+  "lora_r": 8,
+  "trainable_params": 295681,
+  "scale": 0.65,
+  "split_seed": 42,
+  "test_qwk": 0.5878703970644826,
+  "test_rmse": 0.8010659535072799,
+  "history": [
+    {
+      "round": 1,
+      "qwk": 0.09745104276696381
+    },
+    {
+      "round": 2,
+      "qwk": 0.4152724580716062
+    },
+    {
+      "round": 3,
+      "qwk": 0.48590820618671426
+    },
+    {
+      "round": 4,
+      "qwk": 0.5018988246874887
+    },
+    {
+      "round": 5,
+      "qwk": 0.5359597727498557
+    },
+    {
+      "round": 6,
+      "qwk": 0.5337741096120661
+    },
+    {
+      "round": 7,
+      "qwk": 0.5358776177879874
+    },
+    {
+      "round": 8,
+      "qwk": 0.561646720568441
+    },
+    {
+      "round": 9,
+      "qwk": 0.5809861427399206
+    },
+    {
+      "round": 10,
+      "qwk": 0.5878703970644826
+    }
+  ],
+  "note": "real essays assigned to schools by composition profile; max_length differs from the main BERT results"
+}

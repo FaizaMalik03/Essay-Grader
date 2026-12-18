@@ -1,0 +1,32 @@
+{
+  "model": "bert",
+  "attr": "ell",
+  "seed": 42,
+  "split_seed": 42,
+  "lambda_adv": 1.0,
+  "adversary_classes": 3,
+  "adversary_desc": "ell: 3 classes, 0 rows excluded (Unknown)",
+  "max_length": 512,
+  "epochs": 3,
+  "test_qwk": 0.762280494882628,
+  "history": [
+    {
+      "epoch": 1,
+      "val_qwk": 0.6725835808615757,
+      "lambda": 0.7608175399012091,
+      "adv_train_acc": 0.813686643552914
+    },
+    {
+      "epoch": 2,
+      "val_qwk": 0.7278969710124941,
+      "lambda": 0.995012935726737,
+      "adv_train_acc": 0.7006769027571405
+    },
+    {
+      "epoch": 3,
+      "val_qwk": 0.7654768356012559,
+      "lambda": 0.9999079987891073,
+      "adv_train_acc": 0.8545484563315172
+    }
+  ]
+}

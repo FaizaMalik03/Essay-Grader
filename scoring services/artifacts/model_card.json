@@ -1,0 +1,128 @@
+{
+  "score_scale": {
+    "min": 1,
+    "max": 6,
+    "note": "native ASAP holistic scale"
+  },
+  "dataset": {
+    "name": "ASAP 2.0",
+    "source": "https://github.com/scrosseye/ASAP_2.0",
+    "n_train": 12114,
+    "n_val": 2596,
+    "n_test": 2597,
+    "score_sd": 1.045
+  },
+  "representation": {
+    "linguistic_features": 10,
+    "tfidf_max_features": 3000,
+    "tfidf_ngrams": [
+      1,
+      2
+    ],
+    "svd_components": 300,
+    "total_dims": 310,
+    "fit_scope": "training split only - no leakage",
+    "note": "applies to the classical models; the transformers consume raw text and do not use this representation"
+  },
+  "variants": {
+    "baseline": {
+      "RMSE": 0.7172,
+      "MAE": 0.5442,
+      "Pearson_r": 0.7271,
+      "QWK": 0.6636
+    },
+    "elasticnet": {
+      "RMSE": 0.6319,
+      "MAE": 0.4882,
+      "Pearson_r": 0.7973,
+      "QWK": 0.7338
+    },
+    "svm": {
+      "RMSE": 0.6218,
+      "MAE": 0.4809,
+      "Pearson_r": 0.8039,
+      "QWK": 0.7519
+    },
+    "gb_tuned": {
+      "RMSE": 0.6143,
+      "MAE": 0.4761,
+      "Pearson_r": 0.8091,
+      "QWK": 0.7523
+    },
+    "bert": {
+      "RMSE": 0.597,
+      "MAE": 0.4587,
+      "Pearson_r": 0.8285,
+      "QWK": 0.7911
+    },
+    "longformer": {
+      "RMSE": 0.5612,
+      "MAE": 0.4299,
+      "Pearson_r": 0.8472,
+      "QWK": 0.813
+    },
+    "gb_reweighted": {
+      "RMSE": 0.6268,
+      "MAE": 0.4865,
+      "Pearson_r": 0.8006,
+      "QWK": 0.7469
+    }
+  },
+  "best_model_overall": "5. Longformer (1024 tokens)",
+  "default_variant": "bert",
+  "deployment_decision": {
+    "served_model": "bert",
+    "rejected_model": "gb_tuned",
+    "most_accurate_model": "5. Longformer (1024 tokens)",
+    "accuracy_forgone_qwk": 0.0219,
+    "why_not_the_most_accurate": "Longformer scores +0.0219 QWK higher (bootstrap CI [+0.0091, +0.0356], excludes zero) because it truncates 0.5% of essays against BERT's 29.4%. It costs roughly 3x inference latency per essay and 2.8x training time per run. The deployed system trades 0.0219 QWK - inside the rounding applied before a grade is shown - for interactive latency and for a mitigation and privacy programme measured on the model that actually serves traffic.",
+    "fairness_basis": "Gradient Boosting shows significant group disparity for four groups; the served transformer shows one, of a magnitude inside the run-to-run variance of the training procedure.",
+    "cost": "slower inference than BERT and far slower than GB; larger artifact",
+    "not_deployed_but_studied": [
+      "sample reweighting",
+      "differential privacy",
+      "federated learning",
+      "adversarial debiasing"
+    ]
+  },
+  "calibration": {
+    "overall_bias_uncalibrated": 0.1021,
+    "offset_applied": 0.1068,
+    "offset_estimated_on": "validation split (not test - avoids circularity)",
+    "offset_is_model_specific": true,
+    "effect_on_disparity": "none - bias range is invariant to a uniform shift"
+  },
+  "transformer_truncation_rate": {
+    "bert": 0.294,
+    "longformer": 0.005
+  },
+  "fairness": {
+    "primary_metric": "centred group bias with bootstrap 95% CI",
+    "note": "raw score bias mixes calibration with disparity; centred bias isolates disparity",
+    "overall_bias_best_model": 0.1021,
+    "bias_range_best_model": {
+      "economically_disadvantaged": 0.0872,
+      "ell_status": 0.1237,
+      "gender": 0.0041,
+      "race_ethnicity": 0.0186,
+      "student_disability_status": 0.0831
+    },
+    "groups_flagged_best_model": 0,
+    "unknown_group_excluded": true,
+    "unknown_is_prompt_artefact": true,
+    "proxy_leakage_auc": {
+      "race_ethnicity": 0.69,
+      "gender": 0.69,
+      "economically_disadvantaged": 0.663,
+      "student_disability_status": 0.764,
+      "ell_status": 0.847
+    },
+    "mitigation_tested": "joint-strata inverse-frequency reweighting; no fairness benefit distinguishable from training noise across 3 seeds"
+  },
+  "data_protection": [
+    "keyed HMAC pseudonymisation",
+    "feature isolation",
+    "data minimisation",
+    "purpose limitation"
+  ]
+}
