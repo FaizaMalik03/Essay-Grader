@@ -78,6 +78,18 @@ The scoring model served by the application is [state which model: BERT regresso
 
 In short, the paper finds that fairness results vary a lot between identical training runs, that reweighting, adversarial debiasing and calibration did not reduce disparity beyond that variation, that differential privacy increased disparity, and that switching from engineered features to a fine-tuned BERT model reduced it.
 
+### Bias and Privacy Evaluation
+
+The `Bias_and_Privacy_Notebook.ipynb` notebook contains the experimental analysis conducted for the research paper. It covers:
+
+- **Model Performance:** Comparison of traditional machine learning models and transformer-based models.
+- **Fairness Analysis:** Evaluation of scoring differences across demographic groups, including gender, race/ethnicity, disability, and socioeconomic background.
+- **Bias Mitigation:** Investigation of sample reweighting and adversarial debiasing techniques.
+- **Privacy Evaluation:** Experiments involving differential privacy, federated learning, and demographic information leakage through essay text.
+- **Deployment Evaluation:** Comparison of offline model predictions with predictions from the deployed application.
+
+The notebook also includes the experimental results, visualisations, and supporting analysis. These experiments highlight the trade-offs between model performance, fairness, and privacy.
+
 ## Evaluation
 
 Performance is evaluated with:
