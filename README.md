@@ -2,97 +2,107 @@
 
 ## Project Overview
 
-The AI-Powered Essay Assessment System is an artificial intelligence-based application designed to automate essay evaluation and provide consistent scoring and feedback. The system uses Natural Language Processing (NLP), machine learning, and Retrieval-Augmented Generation (RAG) techniques to analyze written responses, predict scores, and generate improvement suggestions.
+The AI-Powered Essay Assessment System is an application that automates essay evaluation and gives consistent scoring and feedback. It uses Natural Language Processing (NLP), machine learning and Retrieval-Augmented Generation (RAG) to analyze written responses, predict scores and generate suggestions for improvement.
 
-The aim of this project is to support educational assessment by reducing manual grading effort while providing students with meaningful feedback on their writing quality.
+The aim is to support educational assessment by reducing manual grading effort while giving students meaningful feedback on their writing.
+
+This repository also holds the code, stored predictions for the paper
+"Mitigating Bias and Data Protection in AI-Powered Educational Assessment Grading Systems" (F. Malik and S. Khan, Bahrain Polytechnic). The paper audits the scoring model for demographic fairness and privacy. See "Research code" below.
 
 ## Features
 
-- Automated essay scoring using a trained machine learning model.
-- AI-generated feedback to identify strengths and areas for improvement.
-- Retrieval-Augmented Generation (RAG) for improving feedback quality using reference materials.
-- Rubric-based evaluation to ensure consistent assessment.
-- Web-based interface for submitting essays and viewing results.
+- Automated essay scoring using a trained model.
+- AI-generated feedback on strengths and areas for improvement.
+- Retrieval-Augmented Generation (RAG) that grounds feedback in the marking rubric and reference materials.
+- Rubric-based evaluation for consistent assessment.
+- Web interface for submitting essays and viewing results.
 
 ## Technologies Used
 
-- Python
-- Flask
-- Machine Learning
-- Natural Language Processing (NLP)
-- Scikit-learn
-- LangChain
-- ChromaDB
+- Python, Flask
+- scikit-learn, PyTorch, Hugging Face Transformers (BERT, Longformer)
+- PEFT/LoRA and Opacus (differentially private training)
+- LangChain, ChromaDB
 - HTML/CSS
 
 ## Project Structure
 
 ```text
-AI-Essay-Grader/
-│
-├── app.py                     # Main Flask application
-├── main.py                    # Main execution script
-├── agent_v2.py                # AI agent implementation
-├── rag_tool.py                # RAG components
-├── 03_rag_setup.py            # RAG setup configuration
-├── evaluation_analysis.py     # Model evaluation scripts
-├── requirements.txt           # Required Python packages
-│
-├── models/
-│   ├── model.pkl              # Trained scoring model
-│   ├── feature_names.json     # Model feature information
-│   └── score_meta.json        # Score metadata
-│
-├── templates/
-│   └── index.html             # Web interface
-│
-├── rubrics/
-│   ├── feedback_phrases.txt
-│   ├── writing_criteria.txt
-│   └── asap_scoring_rubric.docx
-│
-├── data/                      # Dataset and sample resources
-│
-└── deploy_files/              # Deployment files
+Essay-Grader/
+├── app.py                         # Flask web application
+├── main.py                        # Scoring API (REST /predict)
+├── agent_v2.py                    # Multi-agent feedback layer
+├── rag_tool.py                    # RAG components
+├── 03_rag_setup.py                # RAG setup
+├── evaluation_analysis.py         # Model evaluation
+├── requirements.txt
+├── train_transformers.py          # Model ladder (BERT, Longformer, ...)
+├── train_transformers_weighted.py # Reweighting runs (seed 42)
+├── train_transformers_weighted_seed.py  # Same, with --seed (noise-floor runs)
+├── train_adversarial.py           # Adversarial debiasing
+├── train_bert_dp.py               # DP-SGD runs
+├── train_bert_fl.py               # Federated learning runs
+├── train_bert_factorial.py        # Reweighting x DP factorial runs
+├── benchmark_latency.py           # BERT vs Longformer latency and memory
+├── notebooks/                     # Analysis notebook (fairness audit, noise floor)
+├── scoring_service/artifacts/     # Stored predictions (preds_*.npz) and metadata (meta_*.json)
+├── figures/                       # Figures used in the paper
+├── models/                        # Model files used by the application
+├── templates/                     # Web interface
+├── rubrics/                       # Scoring rubric and feedback criteria
+└── data/                          # Dataset resources (ASAP 2.0)
 ```
 
+## How to Run the Application
 
-## How to Run
-1. Install the required Python packages:
-pip install -r requirements.txt
-
-2. Start the application:
-python app.py
-
-3. Open the local URL displayed in the terminal (for example, http://127.0.0.1:5000) in your web browser.
-
-Note: Configure any required API keys before running the application if your project uses external AI services.
+1. Install the required packages:
+   `pip install -r requirements.txt`
+2. Configure any required API keys (for the language-model provider) before starting.
+3. Start the application:
+   `python app.py`
+4. Open the local URL shown in the terminal (for example, http://127.0.0.1:5000).
 
 ## Dataset and Model Information
 
-The system uses trained machine learning models for automated essay scoring. 
+The ASAP 2.0 essay corpus is included. Save the training file as `data/ASAP_2_Final_github_train.csv`.
 
-The repository contains the required model files, feature information, evaluation rubrics, and supporting resources needed to run the application.
+The scoring model served by the application is [state which model: BERT regressor or other, and where its files are]. Large model checkpoints are not stored in the repository; to recreate them run `train_transformers.py`.
+
+## Research Code (reproducing the paper)
+
+- Notebook: `notebooks/Bias_and_Privacy_Notebook.ipynb` (fairness audit, noise floor, mitigation, privacy, holdout, deployment check).
+- Noise-floor runs (unweighted BERT, eight seeds): `python train_transformers_weighted_seed.py --model bert --scheme none --seed <n>`. The split seed is 42. Seeds 42-44 came from an earlier version of the script. Seeds 45-49 use this script with transformers 4.57.6.
+- Stored predictions and run metadata: `scoring_service/artifacts/`.
+- Latency benchmark (GPU): `python benchmark_latency.py`.
+- Figures: `figures/` (the two diagrams also come as editable).
+
+In short, the paper finds that fairness results vary a lot between identical training runs, that reweighting, adversarial debiasing and calibration did not reduce disparity beyond that variation, that differential privacy increased disparity, and that switching from engineered features to a fine-tuned BERT model reduced it.
 
 ## Evaluation
 
-The system performance can be evaluated using standard machine learning metrics, including:
+Performance is evaluated with:
 
-- Mean Absolute Error (MAE)
+- Quadratic Weighted Kappa (QWK), the main accuracy measure
 - Root Mean Square Error (RMSE)
-- Quadratic Weighted Kappa (QWK)
+- Mean Absolute Error (MAE)
+
+Fairness is evaluated per demographic group with centered bias, bias range and flagged groups, always compared with the variation between retrained models.
 
 ## Limitations
 
-- The accuracy of the scores depends on the quality and variety of the training data.
-- The feedback may not always be perfect and may need to be reviewed by a teacher.
-- The system may not perform equally well for every writing style or essay type.
+- Scores depend on the quality and variety of the training data.
+- Feedback may not always be right and should be reviewed by a teacher.
+- The system does not perform equally well for every writing style or essay type.
+- In our audit, English-language learners were still scored less accurately than other students, and the fairness gains only partly held up on a second set of essays.
+- The fairness analysis covers numeric scores only, not the generated feedback.
 
-## Future Improvements
+## Future Work
 
-Future work will focus on reducing bias in automated essay scoring and strengthening data protection through privacy-preserving techniques, ensuring the system is more fair, transparent, and secure for educational use.
+- Audit the generated feedback for fairness.
+- Repeat the audit on other essay corpora.
+- Test federated learning with real institutions, and add differential privacy or secure aggregation to it.
+- Evaluate privacy with attack-based tests such as membership inference.
 
 ## Acknowledgement
 
-This project was developed as part of Emerging technonologies in AI course in the program of MSc. in Artificial Intelligence.
-
+This project was developed as part of the Emerging Technologies in AI course in the MSc in Artificial Intelligence program.
