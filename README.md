@@ -48,6 +48,7 @@ Essay-Grader/
 ├── scoring_service/artifacts/     # Stored predictions (preds_*.npz) and metadata (meta_*.json)
 ├── figures/                       # Figures used in the paper
 ├── models/                        # Model files used by the application
+├── notebook/                      # Main notebook of code for the project
 ├── templates/                     # Web interface
 ├── rubrics/                       # Scoring rubric and feedback criteria
 └── data/                          # Dataset resources (ASAP 2.0)
