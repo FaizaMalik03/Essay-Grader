@@ -1,0 +1,11 @@
+{
+  "checkpoint": "bert-base-uncased",
+  "scheme": "ell",
+  "training_seed": 43,
+  "split_seed": 42,
+  "n_strata": 3,
+  "weight_min": 0.4833574621759246,
+  "weight_max": 12.391571194762683,
+  "epochs": 3,
+  "test_qwk": 0.755428500166252
+}

@@ -1,0 +1,19 @@
+{
+  "checkpoint": "bert-base-uncased",
+  "private": true,
+  "target_epsilon": 1.0,
+  "achieved_epsilon": 0.9962529645120453,
+  "delta": 4.127455836222553e-05,
+  "noise_multiplier": 0.83251953125,
+  "max_grad_norm": 1.0,
+  "lora_r": 8,
+  "trainable_params": 295681,
+  "total_params": 109778690,
+  "epochs": 3,
+  "batch_size": 16,
+  "lr": 0.002,
+  "split_seed": 42,
+  "training_seed": 42,
+  "test_qwk": 0.5781823422845601,
+  "test_rmse": 0.8205694405848144
+}

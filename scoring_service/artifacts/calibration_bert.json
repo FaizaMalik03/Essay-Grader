@@ -1,0 +1,7 @@
+{
+  "variant": "bert",
+  "offset": 0.10680276506762659,
+  "se": 0.011640347111042549,
+  "n_val": 2596,
+  "estimated_on": "validation split"
+}

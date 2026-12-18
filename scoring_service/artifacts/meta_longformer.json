@@ -1,0 +1,7 @@
+{
+  "checkpoint": "allenai/longformer-base-4096",
+  "max_length": 1024,
+  "truncation_rate": 0.005,
+  "epochs": 3,
+  "test_qwk": 0.8129510423222124
+}

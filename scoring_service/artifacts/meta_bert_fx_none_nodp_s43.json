@@ -1,0 +1,16 @@
+{
+  "scheme": "none",
+  "n_strata": 0,
+  "private": false,
+  "target_epsilon": null,
+  "achieved_epsilon": null,
+  "delta": 4.127455836222553e-05,
+  "lr": 0.0002,
+  "max_grad_norm": 1.0,
+  "trainable_params": 295681,
+  "epochs": 3,
+  "split_seed": 42,
+  "training_seed": 43,
+  "test_qwk": 0.7420225042397737,
+  "test_rmse": 0.6157175043073699
+}
