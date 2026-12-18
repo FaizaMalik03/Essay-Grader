@@ -1,9 +1,0 @@
-{
-  "checkpoint": "bert-base-uncased",
-  "scheme": "none",
-  "n_strata": 0,
-  "weight_min": 1.0,
-  "weight_max": 1.0,
-  "epochs": 3,
-  "test_qwk": 0.7882709731583193
-}
